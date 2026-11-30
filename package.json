@@ -67,7 +67,7 @@
     "!**/*.spec.*"
   ],
   "scripts": {
-    "prepare": "node scripts/install-git-hooks.mjs",
+    "prepare": "node scripts/install-git-hooks.mjs || true",
     "verify": "bun scripts/pre-push.mjs --all",
     "generate:icons": "node scripts/generate-icons.mjs",
     "build": "bob build",
