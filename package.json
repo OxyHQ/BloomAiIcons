@@ -88,7 +88,7 @@
     "ai",
     "logos"
   ],
-  "author": "The Oxy Collective, Inc.",
+  "author": "Oxy Platforms, Inc.",
   "license": "SEE LICENSE IN LICENSE",
   "peerDependencies": {
     "react": ">=18.0.0",
