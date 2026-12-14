@@ -2,10 +2,18 @@
 
 > Standards: `~/AGENTS.md`, `~/Oxy/AGENTS.md`, Bloom's `AGENTS.md`. Docs: `docs/index.mdx`. Rules only.
 
+| Command | Does |
+|---|---|
+| `bun run lint` | Read-only style and lint checks. |
+| `bun run format` | Writes formatting. |
+| `bun run typecheck` | Type checks. |
+| `bun run test` | Tests. |
+| `bun run check` | What CI runs: lint, typecheck and test together, never modifying files. |
+
 ```bash
 bun install
-bun run lint && bun run typescript && bun run test && bun run build   # build runs verify:package
-bun run lint:fix                                      # Biome: format + safe lint fixes
+bun run build      # CI runs it after check; runs verify:package
+bun run lint:fix   # Biome: format + safe lint fixes
 ```
 
 npm: merging a version bump to main publishes it (Release packages, Oxy's shared workflow, once CI passed on that commit); gates = CI — `~/Oxy/docs/npm-releases.md`.
@@ -17,7 +25,7 @@ a prop, never from Bloom's theme — do not add `@oxy.so/bloom` as a dependency.
 - **`src/icons/` is GENERATED** by `scripts/generate-icons.mjs` from
   `scripts/icon-manifest.json`. Never hand-edit it; change the script or the
   manifest and regenerate. The artwork is fetched at generation time only.
-  Biome ignores it (`!src/icons` in `biome.json`) so a regeneration never
+  Biome ignores it (`!src/icons` in `biome.jsonc`) so a regeneration never
   fights the formatter; keep it that way.
 - **Never name where the artwork comes from** — not in code, component names,
   comments, docs, stories or commits. The single exception is the MIT notice

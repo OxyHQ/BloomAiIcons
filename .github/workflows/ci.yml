@@ -22,18 +22,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.3
+          bun-version-file: package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: bun install --frozen-lockfile
-      - run: bunx biome ci .
-      # bunfig.toml exempts every first-party package from the install
-      # quarantine by exact name (see scripts/check-release-age-excludes.mjs).
-      - name: First-party packages are exempt from the install quarantine
-        run: |
-          node --test scripts/test-check-release-age-excludes.mjs
-          node scripts/check-release-age-excludes.mjs
-      - run: bun run typescript
-      - run: bun run test
+      # `bun run check` is the gate, the same command a person runs locally
+      # (oxy docs/engineering/standards.md): `lint` (Biome, read-only), then
+      # `validate:release-age` (bunfig.toml exempts every first-party package
+      # from the install quarantine by exact name, see
+      # scripts/check-release-age-excludes.mjs), `typecheck` and `test` (jest).
+      - name: Check (lint, release-age excludes, typecheck, test)
+        run: bun run check
       - run: bun run build
