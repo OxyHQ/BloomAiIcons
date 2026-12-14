@@ -1,7 +1,7 @@
 {
   "name": "@oxy.so/bloom-ai-icons",
   "version": "0.1.1",
-  "packageManager": "bun@1.4.3",
+  "packageManager": "bun@1.4.5",
   "description": "Bloom AI provider logos — model-lab marks as React Native + Web icon components, and AiProviderLogo, which resolves a catalogue publisher id to its mark",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
@@ -74,10 +74,12 @@
     "postbuild": "node scripts/verify-package.mjs",
     "verify:package": "node scripts/verify-package.mjs",
     "test": "jest",
-    "typescript": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
+    "validate:release-age": "node --test scripts/test-check-release-age-excludes.mjs && node scripts/check-release-age-excludes.mjs",
+    "check": "bun run lint && bun run validate:release-age && bun run typecheck && bun run test",
     "clean": "rm -rf lib"
   },
   "keywords": [
@@ -95,7 +97,8 @@
     "react-native-svg": ">=13.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.11",
+    "@oxy.so/doctor": "1.11.0",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.1.0",
     "@types/react-test-renderer": "^19.1.0",
